@@ -1,8 +1,10 @@
-# pywa Copilot Skill
+# pywa Agent Skill
 
-A [GitHub Copilot skill](https://code.visualstudio.com/docs/copilot/customization/agent-skills) for the [`pywa`](https://github.com/david-lev/pywa) / [`pywa_async`](https://pypi.org/project/pywa/) WhatsApp Cloud API Python packages.
+An AI agent skill for the [`pywa`](https://github.com/david-lev/pywa) / [`pywa_async`](https://pypi.org/project/pywa/) WhatsApp Cloud API Python packages.
 
-Gives Copilot deep knowledge of:
+The core guidance is plain Markdown plus structured references, so it can be used with GitHub Copilot, Claude-based workflows, and other coding agents that support skill folders or repository instruction files.
+
+It gives an agent deep knowledge of:
 - `WhatsApp` client initialization (sync/async)
 - All `send_*` methods and media handling
 - Handlers, decorators, and handler priority
@@ -13,29 +15,68 @@ Gives Copilot deep knowledge of:
 - WhatsApp Flows (sending, lifecycle handling, management)
 - Error handling
 
+## Compatibility
+
+- `SKILL.md` is the canonical skill definition for tools that support skill packs.
+- `AGENTS.md` provides a generic entry point for agent frameworks that auto-read repo instructions.
+- `CLAUDE.md` provides a Claude-friendly entry point and points back to the same shared docs.
+- The `references/` directory contains the detailed pywa knowledge used by all of the above.
+
 ## Installation
 
-Clone this repo into your Copilot skills folder under the name `pywa-usage`:
+Clone this repo into a skills folder under the name `pywa-usage`:
 
-### Personal (works in all your projects)
+### VS Code / Copilot
 
-```bash
-git clone https://github.com/david-lev/pywa-copilot-skill ~/.copilot/skills/pywa-usage
-```
-
-> Also works at `~/.agents/skills/pywa-usage` or `~/.claude/skills/pywa-usage`
-
-### Project-level (shared with your team via git)
+Personal:
 
 ```bash
-git clone https://github.com/david-lev/pywa-copilot-skill .github/skills/pywa-usage
+git clone https://github.com/BelloAngo/pywa-copilot-skill ~/.copilot/skills/pywa-usage
 ```
 
-> Also works at `.agents/skills/pywa-usage` or `.claude/skills/pywa-usage`
+Project-level:
+
+```bash
+git clone https://github.com/BelloAngo/pywa-copilot-skill .github/skills/pywa-usage
+```
+
+### Claude-compatible setups
+
+Personal:
+
+```bash
+git clone https://github.com/BelloAngo/pywa-copilot-skill ~/.claude/skills/pywa-usage
+```
+
+Project-level:
+
+```bash
+git clone https://github.com/BelloAngo/pywa-copilot-skill .claude/skills/pywa-usage
+```
+
+### Generic agent skill folders
+
+Personal:
+
+```bash
+git clone https://github.com/BelloAngo/pywa-copilot-skill ~/.agents/skills/pywa-usage
+```
+
+Project-level:
+
+```bash
+git clone https://github.com/BelloAngo/pywa-copilot-skill .agents/skills/pywa-usage
+```
+
+If your tool does not natively support `SKILL.md`, you can still point it at this repository and have it read `AGENTS.md`, `CLAUDE.md`, or the files in `references/` directly.
 
 ## Usage
 
-Type `/pywa-usage` in Copilot Chat, or just describe what you want — Copilot will load the skill automatically when working with pywa code.
+How you invoke the skill depends on the agent:
+
+- In Copilot Chat, use `/pywa-usage` or ask for pywa help in natural language.
+- In Claude-style workflows, invoke the installed skill if your setup supports named skills, or ask the agent to use the pywa skill/docs from this repo.
+- In generic agent frameworks, load this repo's skill folder or point the agent at `AGENTS.md` plus the relevant reference docs.
 
 **Example prompts:**
 - `/pywa-usage build an echo bot with Flask`
